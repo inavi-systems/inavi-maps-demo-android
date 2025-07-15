@@ -31,7 +31,7 @@ allprojects {
 ```gradle
 /* App Module build.gradle */
 dependencies {
-    implementation 'com.inavi.mapsdk:inavi-maps-sdk:0.20.0'
+    implementation 'com.inavi.mapsdk:inavi-maps-sdk:0.20.1'
 }
 ```
 

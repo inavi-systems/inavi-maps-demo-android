@@ -1,0 +1,46 @@
+[versions]
+compileSdk = "35"
+minSdk = "21"
+targetSdk = "35"
+buildToolsVersion = "30.0.3"
+versionCode = "46"
+versionName = "0.20.1"
+
+kotlin = "2.2.0"
+kotlin-corountines = "1.10.2"
+
+android-gradle-plugin = "8.11.1"
+androidx-appcompat = "1.6.1"
+androidx-constraintlayout = "2.1.4"
+
+google-material = "1.9.0"
+google-flexbox = "3.0.0"
+
+test-junit = "4.13.2"
+test-runner = "1.5.2"
+test-espresso = "3.5.1"
+
+[libraries]
+kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlin-corountines" }
+
+android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "android-gradle-plugin" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "androidx-appcompat" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "androidx-constraintlayout" }
+
+google-material = { group = "com.google.android.material", name = "material", version.ref = "google-material" }
+google-flexbox = { group = "com.google.android.flexbox", name = "flexbox", version.ref = "google-flexbox" }
+
+test-junit = { group = "junit", name = "junit", version.ref = "test-junit" }
+test-runner = { group = "androidx.test", name = "runner", version.ref = "test-runner" }
+test-espresso = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "test-espresso" }
+
+inavi-maps-sdk = { module = "com.inavi.mapsdk:inavi-maps-sdk", version.ref = "versionName" }
+
+[plugins]
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+
+android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }
+android-library = { id = "com.android.library", version.ref = "android-gradle-plugin" }
+
+[bundles]
