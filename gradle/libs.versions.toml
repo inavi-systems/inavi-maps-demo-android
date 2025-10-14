@@ -3,8 +3,8 @@ compileSdk = "35"
 minSdk = "21"
 targetSdk = "35"
 buildToolsVersion = "30.0.3"
-versionCode = "46"
-versionName = "0.20.1"
+versionCode = "48"
+versionName = "0.21.0"
 
 kotlin = "2.2.0"
 kotlin-corountines = "1.10.2"
@@ -12,9 +12,13 @@ kotlin-corountines = "1.10.2"
 android-gradle-plugin = "8.11.1"
 androidx-appcompat = "1.6.1"
 androidx-constraintlayout = "2.1.4"
+androidx-activity = "1.9.2"
+androidx-core-ktx = "1.13.1"
 
 google-material = "1.9.0"
 google-flexbox = "3.0.0"
+
+numberpicker = "2.4.13"
 
 test-junit = "4.13.2"
 test-runner = "1.5.2"
@@ -27,9 +31,13 @@ kotlin-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-c
 android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "android-gradle-plugin" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "androidx-appcompat" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "androidx-constraintlayout" }
+androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "androidx-activity" }
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidx-core-ktx" }
 
 google-material = { group = "com.google.android.material", name = "material", version.ref = "google-material" }
 google-flexbox = { group = "com.google.android.flexbox", name = "flexbox", version.ref = "google-flexbox" }
+
+shawnlin-numberpicker = { module = "io.github.ShawnLin013:number-picker", version.ref = "numberpicker" }
 
 test-junit = { group = "junit", name = "junit", version.ref = "test-junit" }
 test-runner = { group = "androidx.test", name = "runner", version.ref = "test-runner" }

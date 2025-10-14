@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.inavi.maps.androiddemo"  // 여기에 귀하의 앱 패키지 이름을 입력하세요
+    namespace = "com.inavi.maps.androiddemo"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
@@ -45,9 +45,13 @@ dependencies {
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.core.ktx)
 
     implementation(libs.google.material)
     implementation(libs.google.flexbox)
+
+    implementation(libs.shawnlin.numberpicker)
 
     testImplementation(libs.test.junit)
     androidTestImplementation(libs.test.runner)

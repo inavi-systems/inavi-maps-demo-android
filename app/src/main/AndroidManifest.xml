@@ -294,6 +294,17 @@
         </activity>
 
         <!-- 기타 -->
+
+        <activity
+            android:name=".view.etc.IndoorActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:description="@string/inv_description_misc_indoor"
+            android:label="@string/inv_name_misc_indoor">
+            <meta-data
+                android:name="@string/inv_category"
+                android:value="@string/inv_category_misc" />
+        </activity>
+
         <activity
             android:name=".view.etc.ProjectionActivity"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"

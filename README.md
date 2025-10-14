@@ -31,7 +31,7 @@ allprojects {
 ```gradle
 /* App Module build.gradle */
 dependencies {
-    implementation 'com.inavi.mapsdk:inavi-maps-sdk:0.20.1'
+    implementation 'com.inavi.mapsdk:inavi-maps-sdk:0.21.0'
 }
 ```
 
@@ -60,6 +60,13 @@ Application 생성 시점에 동적으로 [InaviMapSdk](https://inavi-systems.gi
 InaviMapSdk.getInstance(context).appKey = "YOUR_APP_KEY"  
 ```  
 
+## 난독화(Obfuscation) 설정
+R8/ProGuard를 사용하는 릴리스 빌드에서는 iNavi Maps SDK 관련 클래스 보존을 위해 아래 규칙을 proguard-rules.pro 또는 consumer-rules.pro에 필수로 추가해야 합니다.
+
+```pro
+-keep class com.inavi.mapsdk.** { *; }
+-dontwarn com.inavi.mapsdk.**
+```
 
 ## 주요 iNavi Maps SDK 안내
 추가적인 iNavi Maps SDK 사용법은 [iMPS](https://mapsapi.inavisys.com/)를 참고하시기 바랍니다.

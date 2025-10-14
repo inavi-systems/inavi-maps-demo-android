@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/map_fragment"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/options"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Floor picker on the right-center using ShawnLin NumberPicker -->
+        <com.shawnlin.numberpicker.NumberPicker
+            android:id="@+id/floor_picker"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:background="#E0F9FAFB"
+            android:descendantFocusability="blocksDescendants"
+            android:focusable="false"
+            app:layout_constraintBottom_toTopOf="@id/options"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:np_dividerColor="#B0FF5252"
+            app:np_fadingEdgeEnabled="true"
+            app:np_orientation="vertical"
+            app:np_selectedTextColor="#283593"
+            app:np_selectedTextSize="20sp"
+            app:np_selectedTextUnderline="true"
+            app:np_textColor="#909EC5"
+            app:np_textSize="16sp"
+            app:np_wheelItemCount="5"
+            app:np_wrapSelectorWheel="false" />
+
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/options"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            app:flexWrap="wrap"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <CheckedTextView
+                android:id="@+id/enabled_indoor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginLeft="5dp"
+                android:checked="true"
+                android:drawableStart="?android:attr/listChoiceIndicatorMultiple"
+                android:drawableLeft="?android:attr/listChoiceIndicatorMultiple"
+                android:gravity="center_vertical"
+                android:text="@string/inv_enabled_indoor" />
+
+        </com.google.android.flexbox.FlexboxLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

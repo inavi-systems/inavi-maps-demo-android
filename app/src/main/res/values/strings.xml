@@ -214,4 +214,8 @@
     <string name="inv_text_poi_info">name: %1$s, POI ID: %2$d</string>
     <string name="inv_text_no_poi">선택된 POI가 없습니다.</string>
 
+    <!-- 실내지도 -->
+    <string name="inv_name_misc_indoor">IndoorMap</string>
+    <string name="inv_description_misc_indoor">실내 지도를 확인한다.</string>
+    <string name="inv_enabled_indoor">실내지도 활성화</string>
 </resources>
