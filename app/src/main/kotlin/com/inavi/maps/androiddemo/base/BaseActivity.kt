@@ -15,17 +15,23 @@ abstract class BaseActivity<T: ViewDataBinding>(
 
     protected lateinit var binding: T
 
+    protected open val edgeToEdgeEnabled: Boolean = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        if (edgeToEdgeEnabled) {
+            enableEdgeToEdge()
+        }
         binding = DataBindingUtil.setContentView(this, layoutResId)
         binding.lifecycleOwner = this
 
-        // Apply system bar insets (status + navigation) as padding so content isn't obscured
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            WindowInsetsCompat.CONSUMED
+        if (edgeToEdgeEnabled) {
+            // Apply system bar insets (status + navigation) as padding so content isn't obscured
+            ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+                val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                WindowInsetsCompat.CONSUMED
+            }
         }
 
         init(savedInstanceState)

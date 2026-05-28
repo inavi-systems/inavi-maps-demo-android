@@ -24,7 +24,7 @@ class InvMarkerActivity : InvMapFragmentActivity<ActivityInvShapeRemoveBinding>(
         val marker2 = InvMarker().apply {
             position = LatLng(37.40465, 127.10986)
             iconImage = InvImage(R.drawable.inv_marker_right_bottom)
-            anchor = PointF(0.9f,0.9f)
+            anchor = PointF(0.9f, 0.9f)
             angle = 90f
             map = inaviMap
         }

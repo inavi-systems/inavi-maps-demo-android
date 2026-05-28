@@ -17,7 +17,7 @@ import com.inavi.mapsdk.style.shapes.InvMarkerIcons
 
 class PickPoisActivity : InvMapFragmentActivity<ActivityPickPoisMapBinding>(R.layout.activity_pick_pois_map),
     InaviMap.OnCameraChangeListener,
-    InaviMap.OnMapClickListener{
+    InaviMap.OnMapClickListener {
     private var inaviMap: InaviMap? = null
 
     override fun onMapReady(inaviMap: InaviMap?) {

@@ -14,7 +14,6 @@ import com.inavi.mapsdk.geometry.Tm
 import com.inavi.mapsdk.geometry.Utmk
 import com.inavi.mapsdk.maps.InaviMap
 
-
 class CoordinatesConversionActivity : InvMapFragmentActivity<ActivityCoordinatesConversionBinding>(R.layout.activity_coordinates_conversion),
     InaviMap.OnCameraChangeListener {
     private val crosshairPoint = PointF()

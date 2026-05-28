@@ -56,7 +56,7 @@ class MarkerClusteringActivity : InvMapFragmentActivity<ActivityInvMapFragmentBi
         clusterItem: NumberItem,
         markerOptions: InvMarkerOptions,
     ) {
-        markerOptions.position = clusterItem.position;
+        markerOptions.position = clusterItem.position
         markerOptions.iconScale = 0.8f
         markerOptions.iconImage = MARKER_ICONS[clusterItem.number % MARKER_ICONS.size]
         markerOptions.title = "마커 #${clusterItem.number}"

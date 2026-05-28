@@ -18,7 +18,7 @@ class MapPaddingActivity : InvMapFragmentActivity<ActivityMapOptionPaddingBindin
         val marker = InvMarker().apply {
             position = inaviMap?.cameraPosition?.target
             iconImage = InvMarkerIcons.RED
-            anchor = PointF(0.5f,0.5f)
+            anchor = PointF(0.5f, 0.5f)
             map = inaviMap
         }
 

@@ -1,6 +1,5 @@
 package com.inavi.maps.androiddemo.view.etc
 
-import android.os.Bundle
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import com.inavi.maps.androiddemo.R
@@ -16,10 +15,6 @@ class IndoorActivity : InvMapFragmentActivity<ActivityIndoorBinding>(R.layout.ac
     private var currentPlaceId: Int? = null
     private var floors: List<Floor> = emptyList()
     private var currentFloor: Floor? = null
-
-    override fun init(savedInstanceState: Bundle?) {
-        super.init(savedInstanceState)
-    }
 
     override fun onMapReady(inaviMap: InaviMap?) {
         inaviMap ?: return

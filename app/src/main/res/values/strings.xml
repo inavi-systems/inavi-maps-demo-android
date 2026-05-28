@@ -165,6 +165,23 @@
     <string name="inv_description_map_option_symbol_scale">지도 심벌 크기</string>
     <string name="inv_option_apply_symbol_scale">심벌 크게</string>
 
+    <!-- 언어 -->
+    <string name="inv_name_map_option_language">Map Language</string>
+    <string name="inv_description_map_option_language">지도 라벨 언어 변경</string>
+    <string name="inv_text_map_language">언어 : </string>
+    <string-array name="inv_option_array_map_language_labels">
+        <item>한국어</item>
+        <item>English</item>
+        <item>日本語</item>
+        <item>中文</item>
+    </string-array>
+    <string-array name="inv_option_array_map_language_codes" translatable="false">
+        <item>ko</item>
+        <item>en</item>
+        <item>ja</item>
+        <item>zh</item>
+    </string-array>
+
     <!-- 위치 -->
     <string name="inv_category_location">위치</string>
     <string name="inv_name_location_tracking_mode">User Tracking Mode</string>
