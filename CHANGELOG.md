@@ -1,5 +1,9 @@
 # Change Log
 
+## 0.22.1 - 2026-08-24
+### Improvements
+- SDK 안정성 향상
+
 ## 0.22.0 - 2026-05-28
 ### Features
 - 지도 라벨 다국어 표기 API 추가
