@@ -5,8 +5,8 @@ Android 플랫폼에서 아이나비 지도를 사용하기 위한 프로젝트 
 아이나비 지도를 사용하려면 인증을 위한 **APP KEY**가 필요합니다.
 
 ### 서비스 활성화 및 APP KEY 발급
-- **APP KEY** 발급을 위해서는 **[iMPS](https://mapsapi.inavisys.com/)** 계정이 필요합니다. 계정이 없다면 먼저 계정을 생성해주세요.
-- **[iMPS Console](https://mapsapi.inavisys.com/dash-board/)** 에서 APP을 생성합니다.
+- **APP KEY** 발급을 위해서는 **[INAVI Maps](https://mapsapi.inavisys.com/)** 계정이 필요합니다. 계정이 없다면 먼저 계정을 생성해주세요.
+- **[INAVI Maps Console](https://mapsapi.inavisys.com/dash-board/)** 에서 APP을 생성합니다.
 - 생성된 APP에서 상품을 신청하면 **APP KEY**를 확인할 수 있습니다.
 
 ## Project 환경 구성
@@ -29,7 +29,7 @@ allprojects {
 ```gradle
 /* App Module build.gradle */
 dependencies {
-    implementation 'com.inavi.mapsdk:inavi-maps-sdk:0.22.1'
+    implementation 'com.inavi.mapsdk:inavi-maps-sdk:0.22.3'
 }
 ```
 
@@ -67,7 +67,7 @@ R8/ProGuard를 사용하는 릴리스 빌드에서는 iNavi Maps SDK 관련 클�
 ```
 
 ## 주요 iNavi Maps SDK 안내
-추가 사용법은 [iMPS](https://mapsapi.inavisys.com/)를 참고하시기 바랍니다.
+추가 사용법은 [INAVI Maps](https://mapsapi.inavisys.com/)를 참고하시기 바랍니다.
 - [사업 제휴 문의](mailto:hongspan@inavi.kr)
 - [기술 문의](mailto:abskl@inavi.kr)
 
