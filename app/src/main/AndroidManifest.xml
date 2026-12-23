@@ -262,6 +262,16 @@
                 android:value="@string/inv_category_map_option" />
         </activity>
 
+        <activity
+            android:name=".view.option.MapLanguageMarkerActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:description="@string/inv_description_map_option_language_marker"
+            android:label="@string/inv_name_map_option_language_marker">
+            <meta-data
+                android:name="@string/inv_category"
+                android:value="@string/inv_category_map_option" />
+        </activity>
+
         <!-- 클릭 이벤트 -->
         <activity
             android:name=".view.event.MapClickEventActivity"

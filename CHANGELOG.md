@@ -1,5 +1,12 @@
 # Change Log
 
+## 0.23.0 - 2026-12-23
+### Features
+- 실내지도 장소 조회 및 수동 지정 API 추가
+    - `InaviMap#getIndoorPlaces`, `InaviMap#setIndoorPlace`, `InaviMap#OnIndoorPlacesCallback`, `Place`
+- 지도 라벨을 기기 글꼴로 그리는 옵션 추가
+    - `InvMapOptions#localIdeographFontFamilyEnabled`
+
 ## 0.22.3 - 2026-11-23
 - SDK 안정성 향상
 

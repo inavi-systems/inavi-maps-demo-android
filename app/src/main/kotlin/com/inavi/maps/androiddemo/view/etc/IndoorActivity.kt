@@ -1,5 +1,6 @@
 package com.inavi.maps.androiddemo.view.etc
 
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import com.inavi.maps.androiddemo.R
@@ -8,13 +9,13 @@ import com.inavi.maps.androiddemo.utils.extension.setCheckListener
 import com.inavi.maps.androiddemo.view.map.InvMapFragmentActivity
 import com.inavi.mapsdk.geometry.LatLng
 import com.inavi.mapsdk.indoor.Floor
+import com.inavi.mapsdk.indoor.Place
 import com.inavi.mapsdk.maps.CameraPosition
 import com.inavi.mapsdk.maps.InaviMap
 
 class IndoorActivity : InvMapFragmentActivity<ActivityIndoorBinding>(R.layout.activity_indoor) {
     private var currentPlaceId: Int? = null
     private var floors: List<Floor> = emptyList()
-    private var currentFloor: Floor? = null
 
     override fun onMapReady(inaviMap: InaviMap?) {
         inaviMap ?: return
@@ -25,37 +26,62 @@ class IndoorActivity : InvMapFragmentActivity<ActivityIndoorBinding>(R.layout.ac
             }
         }
 
-        picker.setFormatter { value -> floors.getOrNull(value)?.name ?: "" }
-
         val marketPosition = CameraPosition(LatLng(37.49380, 127.11573), 16.0, 0.0, 0.0)
         inaviMap.cameraPosition = marketPosition
         inaviMap.setOnIndoorChangedListener { placeId, floors, floor ->
+            val newFloors = floors.orEmpty()
             val placeChanged = currentPlaceId != placeId
-            if (placeChanged) {
-                this.currentPlaceId = placeId
-                this.floors = floors
-                this.currentFloor = floor
+            this.currentPlaceId = placeId
+            this.floors = newFloors
 
-                if (placeId == null) {
-                    picker.isGone = true
-                } else {
-                    picker.isVisible = true
-                    updateFloorList(floors, floor)
-                    selectCurrentFloor(floors, floor)
-                }
+            if (placeId == null || newFloors.isEmpty()) {
+                picker.isGone = true
+            } else {
+                picker.isVisible = true
+                if (placeChanged) updateFloorList(newFloors)
+                selectCurrentFloor(newFloors, floor)
             }
         }
 
         binding.enabledIndoor.setCheckListener {
             inaviMap.enabledIndoorMap = it
         }
+
+        binding.selectPlace.setOnClickListener {
+            inaviMap.getIndoorPlaces { places -> showPlaceDialog(inaviMap, places) }
+        }
+        binding.clearPlace.setOnClickListener {
+            inaviMap.setIndoorPlace(null, null)
+        }
     }
 
-    private fun updateFloorList(newFloors: List<Floor>, selectedFloor: Floor?) {
+    private fun showPlaceDialog(inaviMap: InaviMap, places: List<Place>) {
+        // 장소 정보를 늦게 받으면 화면이 이미 닫혔을 수 있다.
+        if (isFinishing) return
+        AlertDialog.Builder(this)
+            .setTitle(R.string.inv_indoor_select_place)
+            .setItems(places.map { it.name }.toTypedArray()) { _, index -> showFloorDialog(inaviMap, places[index]) }
+            .show()
+    }
+
+    private fun showFloorDialog(inaviMap: InaviMap, place: Place) {
+        val floors = place.floors
+        val names = listOf(getString(R.string.inv_indoor_last_floor)) + floors.map { it.name }
+        AlertDialog.Builder(this)
+            .setTitle(place.name)
+            .setItems(names.toTypedArray()) { _, index ->
+                inaviMap.setIndoorPlace(place.id, floors.getOrNull(index - 1)?.id)
+            }
+            .show()
+    }
+
+    private fun updateFloorList(newFloors: List<Floor>) {
         val picker = binding.floorPicker
+        // 층 수가 줄어들 때 이전 이름 배열과 개수가 어긋나지 않도록 먼저 비운다.
+        picker.displayedValues = null
         picker.minValue = 0
         picker.maxValue = newFloors.size - 1
-        selectedFloor ?: return
+        picker.displayedValues = newFloors.map { it.name }.toTypedArray()
     }
 
     private fun selectCurrentFloor(newFloors: List<Floor>, selectedFloor: Floor?) {

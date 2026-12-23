@@ -182,6 +182,12 @@
         <item>zh</item>
     </string-array>
 
+    <!-- 다국어 마커 -->
+    <string name="inv_name_map_option_language_marker">Map Language Marker</string>
+    <string name="inv_description_map_option_language_marker">마커 이름 다국어(한, 영, 일, 중) 표시 확인</string>
+    <string name="inv_text_map_language_marker_legend">원래 보여야 할 마커 이름 (기기 글꼴)</string>
+    <string name="inv_text_device_font">한글, 한자, 가나를 기기 글꼴로 그리기</string>
+
     <!-- 위치 -->
     <string name="inv_category_location">위치</string>
     <string name="inv_name_location_tracking_mode">User Tracking Mode</string>
@@ -235,4 +241,7 @@
     <string name="inv_name_misc_indoor">IndoorMap</string>
     <string name="inv_description_misc_indoor">실내 지도를 확인한다.</string>
     <string name="inv_enabled_indoor">실내지도 활성화</string>
+    <string name="inv_indoor_select_place">장소 선택</string>
+    <string name="inv_indoor_clear_place">지정 해제</string>
+    <string name="inv_indoor_last_floor">마지막에 고른 층</string>
 </resources>

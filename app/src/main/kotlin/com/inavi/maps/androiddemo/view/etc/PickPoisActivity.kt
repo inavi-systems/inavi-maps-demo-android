@@ -3,7 +3,10 @@ package com.inavi.maps.androiddemo.view.etc
 import android.annotation.SuppressLint
 import android.graphics.PointF
 import android.graphics.RectF
+import android.os.Bundle
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintSet
 import com.inavi.maps.androiddemo.R
@@ -20,10 +23,34 @@ class PickPoisActivity : InvMapFragmentActivity<ActivityPickPoisMapBinding>(R.la
     InaviMap.OnMapClickListener {
     private var inaviMap: InaviMap? = null
 
+    private val languageLabels: Array<String> by lazy {
+        resources.getStringArray(R.array.inv_option_array_map_language_labels)
+    }
+    private val languageCodes: Array<String> by lazy {
+        resources.getStringArray(R.array.inv_option_array_map_language_codes)
+    }
+
+    override fun init(savedInstanceState: Bundle?) {
+        super.init(savedInstanceState)
+
+        binding.spinPickPoisLanguage.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, languageLabels)
+        binding.spinPickPoisLanguage.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val code = languageCodes.getOrNull(position) ?: return
+                this@PickPoisActivity.inaviMap?.language = code
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+    }
+
     override fun onMapReady(inaviMap: InaviMap?) {
         this.inaviMap = inaviMap
         inaviMap?.addOnCameraChangeListener(this)
         inaviMap?.onMapClickListener = this
+
+        val initialPosition = languageCodes.indexOf(inaviMap?.language).coerceAtLeast(0)
+        binding.spinPickPoisLanguage.setSelection(initialPosition)
     }
 
     @SuppressLint("StringFormatMatches")
